@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "fields": {
+    "text": {"type":"string","minLength":1,"maxLength":256},
+    "name": {"type":"string","minLength":1,"maxLength":80},
+    "kind": {"type":"string","enum":["idea","sound","todo","band","beat","rise","fall","pulse","fade_in","fade_out"]},
+    "position": {"type":"number","minimum":0,"maximum":8640000,"description":"工程秒数，从 0 起"},
+    "role": {"type":"string","enum":["melody","chord","drum","bass","texture","sample","vocal"]},
+    "bars": {"type":"integer","minimum":1,"maximum":32},
+    "steps": {"type":"string","pattern":"^[012]{16}$","minLength":16,"maxLength":16,"description":"仅传作者提供的 16 格打击节奏，0 休止，1 常规，2 重音"},
+    "pitch": {"type":"integer","minimum":0,"maximum":127},
+    "velocity": {"type":"integer","minimum":1,"maximum":127},
+    "track_guid": {"type":"string","maxLength":38,"minLength":38,"description":"来自当前工程乐段行的原始 REAPER 轨道 GUID，保留花括号"},
+    "kick": {"type":"string","maxLength":38,"minLength":38,"description":"来自当前工程的底鼓轨道 GUID，保留花括号"},
+    "bass": {"type":"string","maxLength":38,"minLength":38,"description":"来自当前工程的贝斯轨道 GUID，保留花括号"},
+    "locked": {"type":"boolean"},
+    "scene": {"type":"integer","minimum":0,"maximum":16,"description":"场景从 1 起，只有 pattern_cell 可用 0 关闭一行"},
+    "repeats": {"type":"integer","minimum":1,"maximum":16},
+    "region": {"description":"pattern_print 传布尔值表示是否建区域，其他操作传区域编号","anyOf":[{"type":"boolean"},{"type":"integer","minimum":0,"maximum":2147483647}]},
+    "source": {"type":"integer","minimum":0,"maximum":2147483647},
+    "energy": {"type":"integer","minimum":0,"maximum":100},
+    "preset": {"type":"string","enum":["dance","song","short"]},
+    "order": {"type":"array","minItems":1,"maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2147483647}},
+    "fill": {"type":"boolean"},
+    "choices": {"type":"array","minItems":1,"maxItems":32,"items":{"type":"integer","minimum":0,"maximum":16},"description":"按完整 rows 顺序选场景，0 休止，锁定行沿用原值"},
+    "lengths": {"type":"array","minItems":1,"maxItems":32,"items":{"type":"integer","minimum":0,"maximum":128},"description":"与每段一一对应，0 保持原长，正数指定小节数"},
+    "swaps": {"type":"array","minItems":1,"maxItems":64,"items":{"type":"string","pattern":"^[1-9][0-9]?:[1-9][0-9]?:[0-9]{1,10}$"},"description":"fill=true 时替换指定格，段序号:所选轨序号:来源区域号。两个序号从 1 起"},
+    "automation": {"type":"string","enum":["keep","volume"],"description":"keep 沿用目标，volume 仅在填充且音量包络符合条件时复制"},
+    "entries": {"type":"array","minItems":1,"maxItems":12,"description":"同一撤销块追加短手记、待办或回听意见，或更新已有待办与回听状态。不得携带媒体操作","items":{"anyOf":[
+      {"type":"object","properties":{"kind":{"type":"string","enum":["idea","sound","todo","review"]},"text":{"type":"string","minLength":1,"maxLength":80},"position":{"type":"number","minimum":0,"maximum":8640000}},"required":["kind","text"],"additionalProperties":false},
+      {"type":"object","properties":{"kind":{"type":"string","enum":["todo","review"]},"id":{"type":"integer","minimum":1,"maximum":256},"done":{"type":"boolean"}},"required":["kind","id","done"],"additionalProperties":false}
+    ]}},
+    "layers": {"type":"array","minItems":1,"maxItems":32,"items":{"type":"string","minLength":1,"maxLength":32,"pattern":"^[01]+$"},"description":"仅 fill=true 生效。每段一串，按工程内所选轨顺序，1 使用，0 留白"},
+    "id": {"type":"integer","minimum":1,"maximum":2147483647},
+    "done": {"type":"boolean"}
+  },
+  "sections": {
+    "song": {
+      "title":"灵感、草稿与音色",
+      "operations":{
+        "song_note":{"required":["text"],"optional":["kind","position"],"help":"记录创作想法、音色手记或待办，未指定时间取编辑光标","rules":{"kind":{"enum":["idea","sound","todo"]}}},
+        "journal_batch":{"required":["entries"],"help":"批量追加短手记、待办或回听意见并更改已有完成状态，一次确认，一次撤销"},
+        "song_sketch":{"required":["role"],"optional":["bars","position"],"help":"为指定声部建立新的空草稿轨，不代写旋律"},
+        "song_layers":{"required":["kind"],"help":"建立声音设计、编曲或节奏分层","rules":{"kind":{"enum":["sound","band","beat"]}}},
+        "song_snapshot":{"optional":["name"],"help":"为选中轨道保存本机音色快照，需先保存工程","rules":{"name":{"maxLength":48}}},
+        "song_groove":{"required":["steps","pitch"],"optional":["velocity"],"help":"仅按作者明确提供的打击节奏新建 MIDI，禁止自行补写或猜测节奏"}
+      }
+    },
+    "patterns": {
+      "title":"乐段实验",
+      "operations":{
+        "pattern_capture":{"optional":["name"],"help":"从选区内完整选中片段登记新场景，无选区时取所选片段并集","rules":{"name":{"maxLength":40}}},
+        "pattern_scene":{"required":["scene"],"help":"按锁定状态切换组合，保留锁定行","rules":{"scene":{"minimum":1}}},
+        "pattern_cell":{"required":["track_guid","scene"],"help":"指定轨道使用哪个场景，0 关闭该行"},
+        "pattern_mix":{"required":["choices"],"help":"一次设置全部声部的场景组合，保留锁定行，不启动排练"},
+        "pattern_lock":{"required":["track_guid","locked"],"help":"锁定或解锁一个声部"},
+        "pattern_save":{"optional":["name"],"help":"把当前组合另存为新场景","rules":{"name":{"maxLength":40}}},
+        "pattern_rename":{"required":["scene","name"],"help":"修改场景名","rules":{"scene":{"minimum":1},"name":{"maxLength":40}}},
+        "pattern_variant":{"optional":["name"],"help":"在工程尾复制独立可编辑片段并登记新场景","rules":{"name":{"maxLength":40}}},
+        "pattern_erase":{"required":["scene"],"help":"删除场景登记，保留媒体","rules":{"scene":{"minimum":1}}},
+        "pattern_print":{"optional":["position","repeats","scene","region"],"help":"将组合写入时间线，缺省使用当前组合并追加到工程末尾","rules":{"scene":{"minimum":1},"region":{"type":"boolean"}}}
+      }
+    },
+    "arrange": {
+      "title":"编排与过渡",
+      "operations":{
+        "arrange_region":{"required":["name"],"optional":["energy","source"],"help":"从当前时间选区创建区域，可标记能量与源主题编号"},
+        "arrange_template":{"optional":["preset","fill","layers","lengths","swaps","automation"],"help":"从光标排结构，填充时使用时间选区和所选轨。dance 八段、song 十段、short 四段"},
+        "arrange_copy":{"required":["order"],"optional":["fill","layers","lengths","swaps","automation"],"help":"按区域编号列表在光标处新建段落，可只复制部分声部"},
+        "arrange_tag":{"required":["region","energy"],"optional":["source"],"help":"设置区域能量及源主题编号，source 为 0 解除关联","rules":{"region":{"type":"integer"}}},
+        "arrange_transition":{"required":["region","kind","bars"],"help":"在区域结尾创建包络过渡，或以新轨音频副本淡入淡出","rules":{"kind":{"enum":["rise","fall","pulse","fade_in","fade_out"]},"bars":{"maximum":8},"region":{"type":"integer"}}}
+      }
+    },
+    "finish": {
+      "title":"低频、回听与交付",
+      "operations":{
+        "finish_note":{"required":["text"],"optional":["position"],"help":"记录待修改问题，默认取停止时的光标位置"},
+        "finish_resolve":{"required":["id","done"],"help":"按编号完成或重新打开回听意见"},
+        "finish_pair":{"required":["kick","bass"],"help":"指定底鼓和贝斯对照轨道，不改变监听"},
+        "finish_range":{"optional":["name"],"help":"用当前选区建立交付区域，不启动渲染","rules":{"name":{"maxLength":48}}}
+      }
+    }
+  }
+}

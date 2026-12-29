@@ -1,0 +1,26 @@
+desc:Angel Capture 2
+options:gmem=AngelStage_Capture2
+in_pin:Left
+in_pin:Right
+out_pin:Left
+out_pin:Right
+@init
+ext_noinit=1;
+writepos=0;
+filled=0;
+gmem[0]=0;gmem[1]=0;gmem[2]=srate;
+@block
+srate != gmem[2] ? (writepos=0;filled=0;gmem[2]=srate;);
+running = gmem[3] > 0 && gmem[4]==0;
+gmem[5]=running;
+gmem[6]+=1;
+gmem[3]=max(0,gmem[3]-samplesblock);
+@sample
+running ? (
+ gmem[64+writepos*2]=spl0;
+ gmem[65+writepos*2]=spl1;
+ writepos=(writepos+1)%1048576;
+ filled=min(filled+1,1048576);
+ gmem[0]=writepos;
+ gmem[1]=filled;
+);

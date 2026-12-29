@@ -1,0 +1,22 @@
+desc: Angel Rack Tools v1
+// Angel Spider Lily Stage — real DSP helpers for parallel rack templates.
+// Mode 0 = Low pass output, 1 = complementary High pass (input - low; sum = input),
+// 2 = Mid (L+R)/2 on both channels, 3 = Side (L-R)/2 as (S,-S), 4 = tanh Drive.
+slider1:0<0,4,1{Low pass,High pass,Mid,Side,Drive}>Mode
+slider2:200<20,2000,1>Crossover Hz
+slider3:0<-24,24,0.1>Drive (dB)
+@init
+lp0 = 0; lp1 = 0; coef = 0; mode = 0; dg = 1;
+@slider
+mode = floor(slider1 + 0.5);
+coef = exp(-2 * $pi * slider2 / srate);
+dg = 10 ^ (slider3 / 20);
+@sample
+in0 = spl0; in1 = spl1;
+lp0 += (1 - coef) * (in0 - lp0);
+lp1 += (1 - coef) * (in1 - lp1);
+mode == 0 ? ( spl0 = lp0; spl1 = lp1; )
+: mode == 1 ? ( spl0 = in0 - lp0; spl1 = in1 - lp1; )
+: mode == 2 ? ( m = 0.5 * (in0 + in1); spl0 = m; spl1 = m; )
+: mode == 3 ? ( sd = 0.5 * (in0 - in1); spl0 = sd; spl1 = -sd; )
+: ( spl0 = tanh(in0 * dg); spl1 = tanh(in1 * dg); );

@@ -1,0 +1,9 @@
+{
+  "id": "orchestra",
+  "name": "管弦",
+  "listed": true,
+  "templates": [
+    "管弦编制",
+    "室内乐"
+  ]
+}

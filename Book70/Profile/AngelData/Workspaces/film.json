@@ -1,0 +1,9 @@
+{
+  "id": "film",
+  "name": "影视配乐",
+  "listed": true,
+  "templates": [
+    "分场写作",
+    "全片总览"
+  ]
+}

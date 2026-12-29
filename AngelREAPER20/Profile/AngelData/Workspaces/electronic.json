@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "electronic",
+  "name": "电子",
+  "extends": "base",
+  "listed": true,
+  "dock": {
+    "top": [
+      "Global Sampler"
+    ],
+    "left": [],
+    "right": [
+      "宏",
+      "分析",
+      "笔记"
+    ],
+    "bottom": [
+      "掌机",
+      "混音台",
+      "MIDI",
+      "机架"
+    ]
+  },
+  "templates": [
+    "电子编曲",
+    "声音设计"
+  ],
+  "newTrackAction": "createElectronicLayer",
+  "views": {
+    "写段落": {
+      "bottom": "MIDI",
+      "right": "宏"
+    },
+    "做音色": {
+      "bottom": "机架",
+      "right": "分析"
+    }
+  }
+}

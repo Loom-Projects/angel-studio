@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "base",
+  "name": "基础",
+  "listed": false,
+  "backgroundCapture": "preserve",
+  "unlistedManagedPanels": "hideIfSupported",
+  "trackNotes": "followSelection",
+  "switchScope": "projectTab",
+  "dock": {
+    "top": [],
+    "left": [],
+    "right": [],
+    "bottom": []
+  }
+}

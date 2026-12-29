@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "game",
+  "name": "游戏音效",
+  "extends": "electronic",
+  "listed": true,
+  "dock": {
+    "top": [
+      "Global Sampler"
+    ],
+    "left": [
+      "媒体浏览器"
+    ],
+    "right": [
+      "变体",
+      "命名",
+      "笔记"
+    ],
+    "bottom": [
+      "区域渲染矩阵",
+      "机架"
+    ]
+  },
+  "templates": [
+    "音效分层",
+    "批量变体"
+  ],
+  "newTrackAction": "createSoundLayer",
+  "views": {}
+}

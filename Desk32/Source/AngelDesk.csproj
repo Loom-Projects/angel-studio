@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.32.0</Version>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>彼岸工作站</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>Angel.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <!-- SQLite 使用 Windows 自带的引擎；索引缓存与手工工作台记录分离。 -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.15" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="2.1.11" />
+    <EmbeddedResource Include="insights.js" LogicalName="insights.js" />
+    <EmbeddedResource Include="media.js" LogicalName="media.js" />
+    <EmbeddedResource Include="home.html" LogicalName="home.html" />
+    <EmbeddedResource Include="character.png" LogicalName="angel.png" />
+    <EmbeddedResource Include="rules.json" LogicalName="rules.json" />
+    <EmbeddedResource Include="catalog.json" LogicalName="catalog.json" />
+  </ItemGroup>
+  <!-- 仅使用 WinForms。移除 WebView2 SDK 默认附带的 WPF 适配器，避免引入第二套窗口依赖。 -->
+  <Target Name="DropUnusedAdapter" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

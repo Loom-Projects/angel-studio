@@ -1,0 +1,9 @@
+{
+  "id": "video",
+  "name": "视频配乐",
+  "listed": true,
+  "templates": [
+    "品牌短片",
+    "口播视频"
+  ]
+}

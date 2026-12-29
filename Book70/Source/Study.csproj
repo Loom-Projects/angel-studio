@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF>
+  <AssemblyName>彼岸书房</AssemblyName>
+  <ApplicationIcon>Study.ico</ApplicationIcon>
+  <ApplicationManifest>Study.manifest</ApplicationManifest>
+  <Version>7.0.0</Version>
+  <!-- Windows x64 发行包预编译常用入口，避免首次打开 WPF 时集中即时编译。调试回归保留 IL。 -->
+  <PublishReadyToRun Condition="'$(Configuration)'=='Release' and '$(RuntimeIdentifier)'=='win-x64'">true</PublishReadyToRun>
+  <Product>彼岸书房</Product>
+  <Description>彼岸书房 7.0 · 本地作品管理与试听</Description>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Nullable>disable</Nullable>
+  <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+  <NuGetAudit>false</NuGetAudit>
+  <DebugType>none</DebugType>
+  <!-- 隔离回归保留行号便于定位跨页面异常。发行目录不附带调试信息。 -->
+  <DebugType Condition="'$(Configuration)'=='Debug'">portable</DebugType>
+</PropertyGroup>
+<ItemGroup>
+  <PackageReference Include="NAudio.WinMM" Version="2.2.1"/>
+  <PackageReference Include="NAudio.Wasapi" Version="2.2.1"/>
+</ItemGroup>
+</Project>

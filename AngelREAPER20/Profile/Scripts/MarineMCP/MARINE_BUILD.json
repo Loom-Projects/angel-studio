@@ -1,0 +1,10 @@
+{
+  "component": "MARINE MCP",
+  "platform": "Win64",
+  "revision": "RA5057286A0D355F6",
+  "source": {
+    "commit": "ec7ee86479e5a419e97243f637b10e94fd8a200d",
+    "tree": "e0c5c41b210747cf4cd4a6ae368c96e03e2a5344"
+  },
+  "version": "1.2.0"
+}

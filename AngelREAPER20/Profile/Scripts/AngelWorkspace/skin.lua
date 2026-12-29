@@ -1,0 +1,3 @@
+-- 兼容旧工作台的加载名称。所有新控件委托给统一的向量绘制层。
+local I,c,root=...
+return assert(loadfile(root..'/Scripts/AngelWorkspace/SkinVector.lua'))(I,c,root)

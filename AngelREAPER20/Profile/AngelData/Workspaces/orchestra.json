@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "orchestra",
+  "name": "管弦",
+  "extends": "base",
+  "listed": true,
+  "dock": {
+    "top": [
+      "拍号与移调"
+    ],
+    "left": [
+      "Reaticulate 技法表"
+    ],
+    "right": [
+      "乐器信息",
+      "笔记"
+    ],
+    "bottom": [
+      "MIDI 与表情"
+    ]
+  },
+  "templates": [
+    "管弦编制",
+    "室内乐"
+  ],
+  "newTrackAction": "createInstrument",
+  "views": {}
+}

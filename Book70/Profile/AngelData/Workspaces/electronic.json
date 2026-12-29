@@ -1,0 +1,9 @@
+{
+  "id": "electronic",
+  "name": "电子",
+  "listed": true,
+  "templates": [
+    "电子编曲",
+    "声音设计"
+  ]
+}

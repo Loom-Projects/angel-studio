@@ -1,0 +1,9 @@
+{
+  "id": "game",
+  "name": "游戏音效",
+  "listed": true,
+  "templates": [
+    "音效分层",
+    "批量变体"
+  ]
+}

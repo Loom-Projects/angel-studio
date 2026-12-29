@@ -1,0 +1,40 @@
+desc: Angel Macro Link v1
+// Angel Spider Lily Stage — macro knobs for native PLINK parameter linking.
+// Sliders 1-8: macro knobs. 9-16: curve (-1 slow start .. 1 fast start).
+// 17-24: shaped outputs (link sources, do not automate directly).
+// Audio passes through unchanged.
+slider1:0<0,1,0.001>Macro 1
+slider2:0<0,1,0.001>Macro 2
+slider3:0<0,1,0.001>Macro 3
+slider4:0<0,1,0.001>Macro 4
+slider5:0<0,1,0.001>Macro 5
+slider6:0<0,1,0.001>Macro 6
+slider7:0<0,1,0.001>Macro 7
+slider8:0<0,1,0.001>Macro 8
+slider9:0<-1,1,0.01>Curve 1
+slider10:0<-1,1,0.01>Curve 2
+slider11:0<-1,1,0.01>Curve 3
+slider12:0<-1,1,0.01>Curve 4
+slider13:0<-1,1,0.01>Curve 5
+slider14:0<-1,1,0.01>Curve 6
+slider15:0<-1,1,0.01>Curve 7
+slider16:0<-1,1,0.01>Curve 8
+slider17:0<0,1,0.001>Out 1
+slider18:0<0,1,0.001>Out 2
+slider19:0<0,1,0.001>Out 3
+slider20:0<0,1,0.001>Out 4
+slider21:0<0,1,0.001>Out 5
+slider22:0<0,1,0.001>Out 6
+slider23:0<0,1,0.001>Out 7
+slider24:0<0,1,0.001>Out 8
+@block
+i = 0;
+while (i < 8) (
+  v = slider(i + 1);
+  c = slider(i + 9);
+  shaped = c >= 0 ? pow(v, 1 + c * 2) : 1 - pow(1 - v, 1 - c * 2);
+  slider(i + 17) = shaped;
+  slider_automate(i + 17);
+  i += 1;
+);
+@sample

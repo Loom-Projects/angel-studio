@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "pop",
+  "name": "流行／术曲",
+  "extends": "base",
+  "listed": true,
+  "dock": {
+    "top": [
+      "曲式与段落"
+    ],
+    "left": [
+      "人声与伴奏分组"
+    ],
+    "right": [
+      "歌词",
+      "调声笔记"
+    ],
+    "bottom": [
+      "MIDI",
+      "录音选段"
+    ]
+  },
+  "templates": [
+    "流行 · 真人录唱",
+    "术曲 · 歌声合成"
+  ],
+  "newTrackAction": "createVocalOrBacking",
+  "views": {}
+}

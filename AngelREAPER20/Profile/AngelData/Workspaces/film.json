@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "film",
+  "name": "影视配乐",
+  "extends": "orchestra",
+  "listed": true,
+  "dock": {
+    "top": [
+      "时间码与命中点"
+    ],
+    "left": [
+      "技法表",
+      "配器"
+    ],
+    "right": [
+      "视频",
+      "配乐点表",
+      "笔记"
+    ],
+    "bottom": [
+      "MIDI 与表情"
+    ]
+  },
+  "templates": [
+    "分场写作",
+    "全片总览"
+  ],
+  "newTrackAction": "createCueOrInstrument",
+  "views": {}
+}

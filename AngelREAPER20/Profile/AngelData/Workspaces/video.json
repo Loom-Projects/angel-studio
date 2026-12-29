@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "video",
+  "name": "视频配乐",
+  "extends": "base",
+  "listed": true,
+  "dock": {
+    "top": [
+      "时长与版本"
+    ],
+    "left": [
+      "素材",
+      "段落"
+    ],
+    "right": [
+      "视频",
+      "修改意见"
+    ],
+    "bottom": [
+      "区域与输出"
+    ]
+  },
+  "templates": [
+    "品牌短片",
+    "口播视频"
+  ],
+  "newTrackAction": "createVideoLayer",
+  "views": {}
+}
